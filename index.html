@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>STELLAR CAPITAL</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="lion.svg" alt="STELLAR CAPITAL" class="logo" />
+      <div>
+        <h1>STELLAR CAPITAL</h1>
+        <div class="muted">Mode test — pas d'argent réel</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#cours">Cours</a>
+      <a href="#portefeuille">Portefeuille</a>
+      <a href="#transactions">Transactions</a>
+      <a href="#astuces">Astuces</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="cours" class="card hero">
+      <h2>Solana (SOL)</h2>
+      <div class="sol-card">
+        <div id="sol-price" class="sol-price">Chargement...</div>
+        <div id="sol-change" class="sol-change">—</div>
+      </div>
+      <div class="other-prices">
+        <div class="small-coin"><div class="coin-name">BTC</div><div id="btc-price">—</div></div>
+        <div class="small-coin"><div class="coin-name">ETH</div><div id="eth-price">—</div></div>
+      </div>
+    </section>
+
+    <section id="portefeuille" class="card">
+      <h2>Portefeuille (test)</h2>
+      <div class="wallet-row">
+        <div>
+          <div class="label">Solde USD (test)</div>
+          <div id="usd-balance" class="big">$10,000.00</div>
+        </div>
+        <div class="wallet-actions">
+          <button id="btn-deposit" class="btn">Ajouter des fonds</button>
+          <button id="btn-withdraw" class="btn ghost">Retirer des fonds</button>
+          <button id="btn-transfer" class="btn">Transférer (simulé)</button>
+        </div>
+      </div>
+
+      <form id="trade-form" class="trade-form">
+        <label>Action
+          <select id="trade-action">
+            <option value="buy">Acheter</option>
+            <option value="sell">Vendre</option>
+          </select>
+        </label>
+        <label>Crypto
+          <select id="trade-coin">
+            <option value="solana">SOL</option>
+            <option value="bitcoin">BTC</option>
+            <option value="ethereum">ETH</option>
+          </select>
+        </label>
+        <label>Montant USD
+          <input id="trade-amount" placeholder="ex: 100" inputmode="decimal" />
+        </label>
+        <div class="trade-submit">
+          <button class="btn primary" type="submit">Exécuter (test)</button>
+        </div>
+      </form>
+
+      <h3>Mes avoirs</h3>
+      <div id="holdings" class="holdings-grid">Aucun actif</div>
+    </section>
+
+    <section id="transactions" class="card">
+      <h2>Transactions</h2>
+      <div id="tx-empty" class="muted">Aucune transaction pour le moment.</div>
+      <ul id="tx-list" class="tx-list"></ul>
+    </section>
+
+    <section id="astuces" class="card">
+      <h2>Astuces crypto</h2>
+      <ul>
+        <li>Diversifiez — ne placez pas tout sur une seule crypto.</li>
+        <li>Utilisez des ordres tests avant de transiger à grande échelle.</li>
+        <li>Gardez une réserve en USD pour profiter des dips.</li>
+        <li>Évitez le FOMO — établissez des règles de gestion des positions.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">STELLAR CAPITAL — Démo • Mode test (factice)</footer>
+
+  <div id="tx-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Détails transaction</h3>
+      <pre id="tx-details"></pre>
+      <button id="close-modal" class="btn">Fermer</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
